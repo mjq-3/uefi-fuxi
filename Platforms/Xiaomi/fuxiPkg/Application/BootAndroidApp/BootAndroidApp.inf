@@ -1,0 +1,37 @@
+## @file
+#  BootAndroidApp — return to Android from the UniXNU menu.
+#
+#  FILE_GUID is deliberately the same as Mi8's Reboot2PayloadApp so the two
+#  ports can be cross-referenced; the two devices never share a firmware
+#  volume, so there is no collision in practice.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010019
+  BASE_NAME                      = BootAndroidApp
+  FILE_GUID                      = 801a189c-e4a4-4195-85c2-64c5450a15ee
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = BootAndroidAppEntryPoint
+
+[Sources]
+  BootAndroidApp.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  DebugLib
+
+[Protocols]
+  gEfiBlockIoProtocolGuid              ## CONSUMES
+  gEfiPartitionInfoProtocolGuid        ## CONSUMES
