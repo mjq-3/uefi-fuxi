@@ -103,4 +103,9 @@
   UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
   UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
   fuxiPkg/Drivers/FuxiPayloadRamDiskDxe/FuxiPayloadRamDiskDxe.inf
+
+  #
+  # Android hand-off from the menu: writes the misc BCB command and warm-resets.
+  #
+  fuxiPkg/Application/BootAndroidApp/BootAndroidApp.inf
   DarwinBootPkg/Driver/DarwinBoot.inf
